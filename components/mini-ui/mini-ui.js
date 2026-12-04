@@ -70,6 +70,26 @@
   // money(350000) → 'Rp350.000' on an Indonesian page, '$23' on an English one.
   function money(n, lang){ return (lang || (document.documentElement.lang === 'id' ? 'id' : 'en')) === 'id' ? rupiah(n) : usd(n); }
 
+  /* ---------- Language ----------
+     The Scoring cards below are written in English. On an Indonesian page
+     that loads components/mini-ui/scoring/i18n-id.js, build() passes their
+     HTML through tr() and the flows pass the texts they write through T().
+     Cards added later by other files (AVM, Open Play, Open Match) are left
+     alone. */
+  var IDT = document.documentElement.lang === 'id' ? window.AyoScoringID : null;
+  function T(s){
+    if(!IDT) return s;
+    var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), k = m[2], v = IDT.words[k];
+    if(!k) return s;
+    if(v == null){
+      var n = /^(\d+&nbsp; )(.+)$/.exec(k);                     // "1&nbsp; Total Points"
+      if(n) v = n[1] + T(n[2]);
+      else IDT.rules.some(function(r){ if(r[0].test(k)){ v = k.replace(r[0], r[1]); return true; } });
+    }
+    return v == null ? s : m[1] + v + m[3];
+  }
+  function tr(html){ return IDT ? html.replace(/>([^<>]+)</g, function(_, t){ return '>'+T(t)+'<'; }) : html; }
+
   /* ---------- Small templates ---------- */
   function ico(n, el){ return '<span class="mu-ico"'+(el?' data-el="'+el+'"':'')+'>'+I[n]+'</span>'; }
   function av(k, size){ return '<img class="mu-av'+(size?' mu-av--'+size:'')+'" src="'+AV+k+'.webp" alt="" width="40" height="40" decoding="async">'; }
@@ -268,6 +288,9 @@
     b03: {pages:[gd({tab:1, winner:true})], to:'winner', margin:40, flow:'b03'}
   };
 
+  // The Scoring cards: the ones translated on an Indonesian page.
+  var OWN = {}; Object.keys(CARDS).forEach(function(k){ OWN[k] = true; });
+
   /* ---------- Build + placement ---------- */
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var MOTION = !reduce && 'IntersectionObserver' in window;
@@ -275,6 +298,7 @@
   function build(stage){
     var c = CARDS[stage.dataset.mu]; if(!c) return;
     var inner = c.html ? c.html() : c.pages.join('') + (c.extra ? c.extra() : '');
+    if(OWN[stage.dataset.mu]) inner = tr(inner);
     stage.innerHTML = '<div class="mu-phone" aria-hidden="true"><div class="mu-screen">'+inner+'<div class="mu-dim" data-el="dim"></div><span class="mu-tap"></span></div><span class="mu-cover"></span></div>';
     var first = stage.querySelector('.mu-page'); if(first) first.classList.add('is-active');
     // A card that is about a sheet shows it open in its static frame.
@@ -463,7 +487,7 @@
     tiles.forEach(function(t){ p = p.then(function(){ t.style.opacity = ''; t.style.transform = ''; return a.wait(140); }); });
     return p.then(function(){ return a.wait(350); })
       .then(function(){ return a.tap('tile-'+fmt); })
-      .then(function(){ a.select('formats', 'tile-'+fmt); parts.innerHTML = partnerRows(fmt, null); return a.wait(250); })
+      .then(function(){ a.select('formats', 'tile-'+fmt); parts.innerHTML = tr(partnerRows(fmt, null)); return a.wait(250); })
       .then(function(){ parts.style.opacity = ''; return a.wait(700); })
       .then(function(){ return a.tap(partner); })
       .then(function(){ a.radio(partner); return a.wait(600); })
@@ -481,7 +505,7 @@
       [].forEach.call(a.el('crit').children, function(r, i){ r.querySelector('.mu-no').textContent = String(i + 1); });
     },
     // F04 opens scrolled to the formats, Americano chosen, no pairing yet.
-    f04: function(a){ a.select('formats', 'tile-Americano'); a.el('partners').innerHTML = partnerRows('Americano', null); a.jump(a.el('formats').offsetTop - 6); }};
+    f04: function(a){ a.select('formats', 'tile-Americano'); a.el('partners').innerHTML = tr(partnerRows('Americano', null)); a.jump(a.el('formats').offsetTop - 6); }};
   var FLOWS = {
     // Format cards (Americano, Mexicano, Custom): the format area starts
     // empty, the three formats appear, one is picked, then its pairing
@@ -511,20 +535,20 @@
         .then(function(){ var c = a.el('sport-Lainnya'), p = a.el('sport-Padel'); p.classList.remove('is-on'); c.textContent = 'Squash'; on(c, 'is-on'); return a.back('setup'); })
         .then(function(){ return a.tap('mode-1'); })
         .then(function(){ a.el('mode').dataset.on = '1'; a.el('mode-0').classList.remove('is-on'); on(a.el('mode-1'), 'is-on');
-          a.el('info').innerHTML = '<div class="mu-t mu-b">Just for fun</div><div class="mu-s">Scores won\'t affect your skill rating.</div>'; return a.wait(300); });
+          a.el('info').innerHTML = tr('<div class="mu-t mu-b">Just for fun</div><div class="mu-s">Scores won\'t affect your skill rating.</div>'); return a.wait(300); });
     },
     // S02 · Lapangan: scroll to courts, + court → Court 2 → Edit Court Name → renamed.
     s02: function(a){
       return a.toTarget().then(function(){ return a.tap('courts-plus'); }).then(function(){
           a.el('courts-n').textContent = '2';
-          var row = document.createElement('div'); row.className = 'mu-field mu-new'; row.dataset.el = 'court-2'; row.textContent = 'Court 2';
+          var row = document.createElement('div'); row.className = 'mu-field mu-new'; row.dataset.el = 'court-2'; row.textContent = T('Court 2');
           a.el('court-list').appendChild(row); return a.wait(400); })
         .then(function(){ return a.scrollTo('courts', 40, 600); })
         .then(function(){ return a.tap('court-2'); })
         .then(function(){ return a.sheet('court-sheet', true); })
-        .then(function(){ return a.type('court-input', 'Blue Court', 110); })
+        .then(function(){ return a.type('court-input', T('Blue Court'), 110); })
         .then(function(){ return a.tap('court-done'); })
-        .then(function(){ a.el('court-2').textContent = 'Blue Court'; return a.sheet('court-sheet', false); });
+        .then(function(){ a.el('court-2').textContent = T('Blue Court'); return a.sheet('court-sheet', false); });
     },
     // S03 · Pemain & tim: + → Add Participants (pick 3) → 4 players, Create on.
     s03: function(a){
@@ -579,7 +603,7 @@
       return a.toTarget().then(function(){ return a.tap('more-rounds'); }).then(function(){ return a.sheet('dialog', true); })
         .then(function(){ return a.tap('confirm'); })
         .then(function(){ a.sheet('dialog', false);
-          var slot = a.el('round-slot'); slot.innerHTML = round(3, ['fajar','nina'], ['dika','maya'], '', PLUS(), 'round-3'); slot.firstChild.classList.add('mu-new');
+          var slot = a.el('round-slot'); slot.innerHTML = tr(round(3, ['fajar','nina'], ['dika','maya'], '', PLUS(), 'round-3')); slot.firstChild.classList.add('mu-new');
           return a.wait(500); })
         .then(function(){ return a.scrollBottom('footer', 900); });
     },
@@ -621,8 +645,8 @@
     b02: function(a){
       var sh = a.el('share-type'); sh.classList.add('no-anim'); sh.classList.remove('is-on'); a.el('dim').classList.remove('is-on'); sh.offsetHeight; sh.classList.remove('no-anim');
       return a.wait(500).then(function(){ return a.sheet('share-type', true); }).then(function(){ return a.wait(500); })
-        .then(function(){ return a.tap('pdf'); }).then(function(){ on(a.el('pdf'), 'is-busy'); a.el('pdf-label').textContent = 'Downloading…'; return a.wait(1100); })
-        .then(function(){ a.el('pdf').classList.remove('is-busy'); a.el('pdf-label').innerHTML = I.download.replace('<svg','<svg class="mu-inline"')+' Downloaded'; on(a.el('toast'), 'is-on'); return a.wait(1800); })
+        .then(function(){ return a.tap('pdf'); }).then(function(){ on(a.el('pdf'), 'is-busy'); a.el('pdf-label').textContent = T('Downloading…'); return a.wait(1100); })
+        .then(function(){ a.el('pdf').classList.remove('is-busy'); a.el('pdf-label').innerHTML = I.download.replace('<svg','<svg class="mu-inline"')+' '+T('Downloaded'); on(a.el('toast'), 'is-on'); return a.wait(1800); })
         .then(function(){ a.el('toast').classList.remove('is-on'); return a.wait(300); });
     },
     // Hero: scroll the standings, switch to Matches (the toast pops and the
