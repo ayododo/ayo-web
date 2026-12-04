@@ -7,7 +7,8 @@
    Wording follows the Indonesian app screens (Buat GameTime, Penentuan
    Urutan di Klasemen) and the Open Play Skor Live cards. Product and format
    names stay in English as in the app: GameTime, Americano, Mexicano,
-   Custom, Singles, Doubles, Head-to-Head, Advanced League System.
+   Custom, Singles, Doubles, Rotating/Fixed/Mixed Partner, Head-to-Head,
+   Advanced League System.
    Load before mini-ui.js.
    ========================================================================== */
 window.AyoScoringID = {
@@ -17,20 +18,20 @@ window.AyoScoringID = {
     'Competitive':'Kompetitif', 'Casual':'Santai',
     'This is for your intense matches':'Ini untuk pertandingan serius', 'Scores affect your skill rating.':'Skor memengaruhi rating skill kamu.',
     'Just for fun':'Hanya untuk seru-seruan', "Scores won't affect your skill rating.":'Skor tidak memengaruhi rating skill kamu.',
-    'Rotating Partner':'Pasangan Bergilir', 'Partners rotate every match.':'Pasangan berganti setiap match.',
-    'Fixed Partner':'Pasangan Tetap', 'Same partner in every match.':'Pasangan sama di setiap match.',
-    'Mixed Partner':'Pasangan Campuran', 'Mixed pairs from two groups.':'Pasangan campuran dari dua grup.',
+    'Partners rotate every match.':'Pasangan berganti setiap match.',
+    'Same partner in every match.':'Pasangan sama di setiap match.',
+    'Mixed pairs from two groups.':'Pasangan campuran dari dua grup.',
     'Individuals compete 1 vs 1.':'Perorangan bertanding 1 vs 1.',
     'Standings Ranking Criteria':'Penentuan Urutan di Klasemen',
     'Number of Courts':'Jumlah Lapangan', 'Continue':'Selanjutnya',
     'Edit Court Name':'Ubah Nama Lapangan', 'Court Name':'Nama Lapangan', 'Blue Court':'Lapangan Biru', 'Done':'Selesai',
     'Table Tennis':'Tenis Meja',
     // Participants
-    'Set Participants':'Atur Peserta', 'Americano · Rotating Partner':'Americano · Pasangan Bergilir', 'Participants ·':'Peserta ·',
+    'Set Participants':'Atur Peserta', 'Participants ·':'Peserta ·',
     'A minimum of 4 players is required to create a match.':'Minimal 4 pemain untuk membuat pertandingan.',
     'Add':'Tambah', 'Add (':'Tambah (', 'Add Participants':'Tambah Peserta', 'Participant name':'Nama peserta', 'RECENT PLAYERS':'PEMAIN TERAKHIR',
     // Activity · GameTime tab
-    'Padel · 8 players · 10 Aug 2026':'Padel · 8 pemain · 10 Agu 2026', '· Rotating Partner':'· Pasangan Bergilir',
+    'Padel · 8 players · 10 Aug 2026':'Padel · 8 pemain · 10 Agu 2026',
     'Matches':'Pertandingan', 'Standings':'Klasemen', 'Re-Shuffle':'Acak Ulang',
     'Bench':'Cadangan', 'Edit':'Ubah', '+ Score':'+ Skor', 'End Session':'Akhiri Sesi', '+ More Rounds':'+ Tambah Ronde',
     'WINNER · AMERICANO':'PEMENANG · AMERICANO', 'PLAYERS':'PEMAIN', 'G':'Mn', 'W-T-L':'M-S-K', 'Diff':'Sel',
