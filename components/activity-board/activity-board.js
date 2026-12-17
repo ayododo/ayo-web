@@ -21,6 +21,11 @@
 
   var ASSETS = root.dataset.actbAssets || 'assets/';
 
+  /* The activity pages exist as -en / -id twins. index.html sets <html lang>
+     from the saved language before this runs (and reloads on a switch). */
+  var LANG = document.documentElement.lang === 'id' ? 'id' : 'en';
+  function page(name) { return name + '-' + LANG + '.html'; }
+
   /* Feature-list icons live in assets/icons (Figma exports). Each entry is
      { icon, w, h } — the glyph's own size, centred in a 48px tile, so it must
      not be stretched to the tile.
@@ -52,20 +57,16 @@
     {
       id: 'open-play',
       title: 'Open Play',
+      desc: 'Find your game. Meet new people.',
       icon: { on: 'icons/activity/padel.webp', off: 'icons/activity/padel.webp', fadeOff: true },
       tag: 'Open Play',
       hasRole: true,
       image: 'activity/open-play.webp',
       imageAlt: 'A padel player reaching up to serve',
-      /* The player stands right of centre and reaches high. Hold the frame
-         near the top so the raised hand and racket stay in on the wide desktop
-         panel, and to the right so narrow screens keep the player in view. */
-      imagePos: '72% 32%',
       href: '#',
       roles: {
         host: {
-          /* Figma: Activity/Open Play/Host (26212:7874). */
-          tagline: 'Host Games, Without the Hassle.',
+          /* Figma: Activity/Open Play/Host (29770:10724). */
           features: [
             feat('calendarPlus', 'Create Sessions in Minutes', 'Set up your Open Play session quickly and easily.'),
             feat('sliders', 'Control Your Session', 'Set player limits and skill levels to suit your game.'),
@@ -77,10 +78,9 @@
           /* The two roles used to share the activity's href, which meant the
              host CTA and the participant CTA led to the same place. Host has a
              page of its own now, so it carries its own destination. */
-          href: '#'
+          href: page('open-play')
         },
         participant: {
-          tagline: 'Find Your Game. Meet New People.',
           features: [
             feat('pin', 'Discover Nearby Sessions', 'Find Open Play games happening near you.'),
             feat('userPlus', 'Join with Ease', 'Explore available sessions and join whenever you find one that suits you.'),
@@ -92,8 +92,7 @@
           /* Faces only on this side of the toggle: 90,000+ counts people, so
              showing a few makes the figure concrete. The host figure counts
              sessions, where a row of portraits would say nothing. */
-          avatars: ['activity/avatar-1.webp', 'activity/avatar-2.webp', 'activity/avatar-3.webp', 'activity/avatar-4.webp', 'activity/avatar-5.webp'],
-          avatarsNote: '100+ joined this week'
+          avatars: ['activity/avatar-1.webp?v=2', 'activity/avatar-2.webp?v=2', 'activity/avatar-3.webp?v=2', 'activity/avatar-4.webp?v=2', 'activity/avatar-5.webp?v=2']
         }
       },
       /* Rating and cities hidden for now. */
@@ -102,19 +101,19 @@
     {
       id: 'open-match',
       title: 'Open Match',
+      desc: 'Discover 4-player competitive matches with players at your level.',
       icon: { on: 'icons/activity/open-match.svg', off: 'icons/activity/open-match-off.svg' },
       tag: 'Open Match',
       hasRole: false,
       image: 'activity/open-match.webp',
-      imageAlt: 'Two players in a competitive match',
-      href: '#',
-      /* Figma: Activity/Open Match (26106:1821). The image carries a headline
-         instead of a figure, over a pair-vs-pair of faces; there is no lead
-         line and no micro-stats. */
+      imageAlt: 'Four players in a doubles match on a seaside padel court',
+      href: page('open-match'),
+      /* Figma: Open Match active (29795:236, mobile 29821:691). The image carries a headline
+         instead of a figure, beside a pair-vs-pair of faces; there is no role
+         toggle and no micro-stats. */
       headline: 'Find Your Opponents',
-      headlineSub: 'Discover 4-player competitive matches with players at your levels.',
-      versus: [['activity/avatar-1.webp', 'activity/avatar-3.webp'], ['activity/avatar-2.webp', 'activity/avatar-5.webp']],
-      tagline: '',
+      headlineSub: 'Discover 4-player competitive matches with players at your level.',
+      versus: [['activity/avatar-1.webp?v=2', 'activity/avatar-3.webp?v=2'], ['activity/avatar-2.webp?v=2', 'activity/avatar-5.webp?v=2']],
       features: [
         feat('target', 'Challenge Other Players', 'Set up a match and choose your preferred match format.'),
         feat('scale', 'Find Balanced Matchups', 'Use player ratings to find opponents at a similar skill level.'),
@@ -127,21 +126,19 @@
       micros: []
     },
     {
-      /* Figma: Activity/GameTime (26106:1894). A headline on the image, no
-         figure, no lead line and no micro-stats. */
-      id: 'gametime',
-      title: 'GameTime',
+      /* Figma: Scoring active (29795:390, mobile 29821:791). A headline on the
+         image, no figure, no role toggle and no micro-stats. The icon files
+         keep their old GameTime names. */
+      id: 'scoring',
+      title: 'Scoring',
+      desc: 'Every point counts. Every round matters.',
       icon: { on: 'icons/activity/gametime.svg', off: 'icons/activity/gametime-off.svg' },
-      tag: 'GameTime',
+      tag: 'Scoring',
       hasRole: false,
-      image: 'activity/gametime.webp?v=2',
-      imageAlt: 'A player swinging a racket on an indoor court',
-      /* Figma 27233:26211 shows the photo from 10.5% down: racket tip to
-         knees, player on the right clear of the GAMETIME chip. */
-      imagePos: '50% 24%',
-      href: '#',
-      headline: 'Every Points Counts. Every Round Matters',
-      tagline: '',
+      image: 'activity/scoring.webp',
+      imageAlt: 'A tennis player stretching for an overhead shot',
+      href: page('scoring'),
+      headline: 'Every Point Counts. Every Round Matters',
       features: [
         feat('shuffle', 'Automatically Generate Matchups', 'Generate match pairings and rounds for your session without organizing them manually.'),
         feat('layers', 'Multiple Competitive Formats', 'Play your way with Americano, Mexicano, or a custom format tailored to your session.'),
@@ -149,7 +146,7 @@
       ],
       giant: '',
       giantLabel: '',
-      cta: 'Explore GameTime',
+      cta: 'Explore Scoring',
       micros: []
     }
   ];
@@ -160,11 +157,17 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Drawn, not typed: the ↗ glyph differs per platform and sits off the
-     baseline. This is the same arrow the page already uses for .hlink. */
+     baseline. ARROW (CTA) is the same arrow the page already uses for .hlink;
+     the open tab points straight ahead, at the panel (Figma 29794:11136). */
   var ARROW =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" ' +
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<path d="M8 16L16 8"/><path d="M9 8h7v7"/></svg>';
+
+  var ARROW_RIGHT =
+    '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8333" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M5.875 10h8.25"/><path d="M9.41 5.286L14.125 10 9.41 14.714"/></svg>';
 
   var STAR =
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
@@ -176,19 +179,18 @@
 
   /* ---- Data ---------------------------------------------------------------- */
   /* Flattens the role dimension away so render() only ever sees one shape. */
-  function currentData() {
-    var a = ACTIVITIES[tab];
+  function dataFor(a, asRole) {
     if (!a.hasRole) return a;
 
-    var r = a.roles[role];
+    var r = a.roles[asRole];
     return {
       id: a.id, title: a.title, tag: a.tag, hasRole: true,
       /* A role may point somewhere of its own — host has its own page, while
          participant still falls back to the activity's. */
-      image: a.image, imageAlt: a.imageAlt, imagePos: a.imagePos, href: r.href || a.href, micros: a.micros,
-      tagline: r.tagline, features: r.features,
+      image: a.image, imageAlt: a.imageAlt, href: r.href || a.href, micros: a.micros,
+      features: r.features,
       giant: r.giant, giantLabel: r.giantLabel, cta: r.cta,
-      avatars: r.avatars, avatarsNote: r.avatarsNote
+      avatars: r.avatars
     };
   }
 
@@ -209,9 +211,16 @@
           '<img class="actb__tab-icon-off" src="' + esc(ASSETS + a.icon.off) + '" alt="" width="48" height="48">' +
         '</span>'
       : '';
-    b.innerHTML = ic +
-      '<span class="actb__tab-title">' + esc(a.title) + '</span>' +
-      '<span class="actb__tab-arrow">' + ARROW + '</span>';
+    /* The name is the title alone; the line under it is announced as the
+       description, so screen readers do not hear one long tab name. */
+    b.setAttribute('aria-labelledby', b.id + '-title');
+    b.setAttribute('aria-describedby', b.id + '-desc');
+    b.innerHTML =
+      '<span class="actb__tab-head">' + ic +
+        '<span class="actb__tab-title" id="' + b.id + '-title">' + esc(a.title) + '</span>' +
+        '<span class="actb__tab-arrow">' + ARROW_RIGHT + '</span>' +
+      '</span>' +
+      '<span class="actb__tab-desc" id="' + b.id + '-desc">' + esc(a.desc) + '</span>';
     b.addEventListener('click', function () { selectTab(i); });
     b.addEventListener('keydown', function (e) { onTabKey(e, i); });
     tabsEl.appendChild(b);
@@ -254,25 +263,21 @@
     }).join('');
   }
 
-  /* The portraits are aria-hidden with empty alt — four unnamed faces announced
-     one by one is noise. The note underneath is NOT hidden: it carries a figure
-     that appears nowhere else on the panel. */
-  function proofHTML(list, note) {
+  /* Decorative (aria-hidden, empty alt): four unnamed faces announced one by
+     one is noise. They sit on the photo, opposite the figure. */
+  function proofHTML(list) {
     if (!list || !list.length) return '';
-    return '<div class="actb__proof">' +
-      '<div class="actb__avatars" aria-hidden="true">' +
+    return '<div class="actb__avatars" aria-hidden="true">' +
         list.map(function (f) {
           return f
             ? '<img class="actb__avatar" src="' + esc(ASSETS + f) + '" alt="">'
             : '<span class="actb__avatar actb__avatar--empty"></span>';
         }).join('') +
-      '</div>' +
-      (note ? '<p class="actb__proof-note">' + esc(note) + '</p>' : '') +
-    '</div>';
+      '</div>';
   }
 
   /* Open Match: two pairs of faces either side of "vs". Decorative — the
-     headline below says what the picture means. */
+     headline says what the picture means. */
   function versusHTML(pairs) {
     if (!pairs || !pairs.length) return '';
     function face(f) {
@@ -288,31 +293,30 @@
   }
 
   /* What sits over the photo: a big figure (Open Play) or a headline
-     (Open Match, GameTime). */
+     (Open Match, Scoring). */
   function overlayHTML(d) {
     if (d.giant) {
       return '<div class="actb__overlay">' +
           '<span class="actb__giant">' + esc(d.giant) + '</span>' +
           '<span class="actb__giant-lbl">' + esc(d.giantLabel) + '</span>' +
-        '</div>';
+        '</div>' + proofHTML(d.avatars);
     }
     if (d.headline) {
-      return '<div class="actb__overlay">' +
-          versusHTML(d.versus) +
+      return '<div class="actb__overlay' + (d.versus ? ' actb__overlay--vs' : '') + '">' +
           '<p class="actb__headline">' + esc(d.headline) + '</p>' +
           (d.headlineSub ? '<span class="actb__giant-lbl actb__headline-sub">' + esc(d.headlineSub) + '</span>' : '') +
-        '</div>';
+        '</div>' + versusHTML(d.versus);
     }
     return '';
   }
 
-  function rolesHTML() {
+  function rolesHTML(active) {
     return '<div class="actb__roles" role="group" aria-label="Point of view">' +
       /* These keys are also the visible labels (CSS uppercases them) and the
          chip suffix, so renaming one renames all three. */
       ['participant', 'host'].map(function (r) {
         return '<button type="button" class="actb__role" data-role="' + r + '" ' +
-               'aria-pressed="' + (r === role ? 'true' : 'false') + '">' + r + '</button>';
+               'aria-pressed="' + (r === active ? 'true' : 'false') + '">' + r + '</button>';
       }).join('') +
       '</div>';
   }
@@ -332,42 +336,35 @@
     }).join('') + '</ul>';
   }
 
-  function renderPanel(quiet) {
-    var d = currentData();
-
+  /* `bare` leaves the photo out: the height probe only needs the box. */
+  function panelHTML(d, asRole, bare) {
     /* On Open Play the chip carries the role too — "OPEN PLAY · HOST" — so the
        point of view is stated on the image, not only on the toggle below it.
-       Open Match has no role, so it stays a single label. */
+       The others have no role, so it stays a single label. */
     var chip = esc(d.tag) + (d.hasRole
-      ? '<i class="actb__chip-sep" aria-hidden="true"></i>' + esc(role)
+      ? '<i class="actb__chip-sep" aria-hidden="true"></i>' + esc(asRole)
       : '');
 
-    panel.innerHTML =
-      '<div class="actb__media' + (d.image ? '' : ' actb__media--empty') + '">' +
-        (d.image ? '<img src="' + esc(ASSETS + d.image) + '" alt="' + esc(d.imageAlt) + '"' +
-          (d.imagePos ? ' style="object-position:' + esc(d.imagePos) + '"' : '') + '>' : '') +
+    /* No heading here on purpose: the active tab and the chip on the image
+       both already say the activity name. The panel is still named for
+       assistive tech via aria-labelledby on the tab. */
+    return '<div class="actb__media actb__media--' + d.id + (d.image ? '' : ' actb__media--empty') + '">' +
+        (d.image && !bare ? '<img src="' + esc(ASSETS + d.image) + '" alt="' + esc(d.imageAlt) + '">' : '') +
         '<span class="actb__scrim" aria-hidden="true"></span>' +
         '<span class="actb__chip">' + chip + '</span>' +
-        overlayHTML(d) +
+        (bare ? '' : overlayHTML(d)) +
       '</div>' +
-      /* Open Match and GameTime have no toggle, line or faces under the image,
-         so the lead row is left out rather than drawn empty. */
-      ((d.hasRole || d.tagline || (d.avatars && d.avatars.length)) ?
-      '<div class="actb__lead">' +
-        '<div class="actb__lead-main">' +
-          /* No heading here on purpose: the active tab and the chip on the
-             image both already say the activity name. The panel is still
-             named for assistive tech via aria-labelledby on the tab. */
-          (d.hasRole ? rolesHTML() : '') +
-          '<p class="actb__desc">' + esc(d.tagline) + '</p>' +
-        '</div>' +
-        proofHTML(d.avatars, d.avatarsNote) +
-      '</div>' : '') +
+      (d.hasRole ? rolesHTML(asRole) : '') +
       featuresHTML(d.features) +
       '<div class="actb__foot">' +
-        (d.micros.length ? '<div class="actb__micros">' + microsHTML(d.micros) + '</div>' : '<span class="actb__micros"></span>') +
+        (d.micros.length ? '<div class="actb__micros">' + microsHTML(d.micros) + '</div>' : '') +
         '<a class="actb__cta" href="' + esc(d.href) + '">' + esc(d.cta) + ARROW + '</a>' +
       '</div>';
+  }
+
+  function renderPanel(quiet) {
+    var d = dataFor(ACTIVITIES[tab], role);
+    panel.innerHTML = panelHTML(d, role);
 
     panel.setAttribute('aria-labelledby', 'actb-tab-' + d.id);
 
@@ -424,7 +421,43 @@
     panel.classList.add('actb__panel--swap');
   }
 
+  /* ---- Steady height --------------------------------------------------------
+     The tabs are centred against the panel, and Open Play is taller than the
+     others (it has the role toggle). Left alone, every switch would move the
+     tabs under the pointer and shift the page below. Side by side, the panel
+     therefore always reserves the height of the tallest state. Stacked, the
+     tabs sit above the panel and nothing moves, so nothing is reserved. */
+  var wide = matchMedia('(min-width: 901px)');
+  function reserveHeight() {
+    panel.style.minHeight = '';
+    if (!wide.matches) return;
+    var probe = document.createElement('div');
+    probe.className = 'actb__panel actb__panel--probe';
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.width = panel.getBoundingClientRect().width + 'px';
+    root.appendChild(probe);
+    var max = 0;
+    ACTIVITIES.forEach(function (a) {
+      (a.hasRole ? Object.keys(a.roles) : [role]).forEach(function (r) {
+        probe.innerHTML = panelHTML(dataFor(a, r), r, true);
+        max = Math.max(max, probe.offsetHeight);
+      });
+    });
+    root.removeChild(probe);
+    panel.style.minHeight = max + 'px';
+  }
+
   renderTabs();
   renderPanel();
+  reserveHeight();
+
+  var resizeTimer = 0, lastWidth = innerWidth;
+  addEventListener('resize', function () {
+    if (innerWidth === lastWidth) return;   /* phone URL bar, not a real resize */
+    lastWidth = innerWidth;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(reserveHeight, 120);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserveHeight);
 
 })();
