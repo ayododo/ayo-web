@@ -25,6 +25,9 @@
      from the saved language before this runs (and reloads on a switch). */
   var LANG = document.documentElement.lang === 'id' ? 'id' : 'en';
   function page(name) { return name + '-' + LANG + '.html'; }
+  /* Both languages sit side by side in the data below. Figma: EN 29796:11264,
+     ID 29835:22536 (Host in Indonesian: 26953:64366). */
+  function t(en, id) { return LANG === 'id' ? id : en; }
 
   /* Feature-list icons live in assets/icons (Figma exports). Each entry is
      { icon, w, h } — the glyph's own size, centred in a 48px tile, so it must
@@ -57,24 +60,24 @@
     {
       id: 'open-play',
       title: 'Open Play',
-      desc: 'Find your game. Meet new people.',
+      desc: t('Find or create your game. Meet new players.', 'Cari atau buat permainan. Bertemu dengan pemain baru.'),
       icon: { on: 'icons/activity/padel.webp', off: 'icons/activity/padel.webp', fadeOff: true },
       tag: 'Open Play',
       hasRole: true,
       image: 'activity/open-play.webp',
-      imageAlt: 'A padel player reaching up to serve',
+      imageAlt: t('A padel player reaching up to serve', 'Pemain padel bersiap melakukan servis'),
       href: '#',
       roles: {
         host: {
           /* Figma: Activity/Open Play/Host (29770:10724). */
           features: [
-            feat('calendarPlus', 'Create Sessions in Minutes', 'Set up your Open Play session quickly and easily.'),
-            feat('sliders', 'Control Your Session', 'Set player limits and skill levels to suit your game.'),
-            feat('clipboard', 'Manage Everything in One Place', 'Keep track of participants and payments with less manual work.')
+            feat('calendarPlus', t('Create Sessions in Minutes', 'Buat Sesi dalam Hitungan Menit'), t('Set up your Open Play session quickly and easily.', 'Siapkan sesi Open Play dengan cepat dan mudah.')),
+            feat('sliders', t('Control Your Session', 'Atur Sesi Sesuai Kebutuhan'), t('Set player limits and skill levels to suit your game.', 'Tentukan batas jumlah pemain dan tingkat kemampuan sesuai kebutuhan permainan.')),
+            feat('clipboard', t('Manage Everything in One Place', 'Kelola Semua dalam Satu Tempat'), t('Keep track of participants and payments with less manual work.', 'Pantau peserta dan pembayaran dengan lebih praktis, tanpa banyak pekerjaan manual.'))
           ],
-          giant: '12,000+',
-          giantLabel: 'Sessions / month',
-          cta: 'Learn How to Host',
+          giant: t('12,000+', '12.000+'),
+          giantLabel: t('Sessions / month', 'Sesi / bulan'),
+          cta: t('Learn How to Host', 'Pelajari Cara Menjadi Host'),
           /* The two roles used to share the activity's href, which meant the
              host CTA and the participant CTA led to the same place. Host has a
              page of its own now, so it carries its own destination. */
@@ -82,13 +85,13 @@
         },
         participant: {
           features: [
-            feat('pin', 'Discover Nearby Sessions', 'Find Open Play games happening near you.'),
-            feat('userPlus', 'Join with Ease', 'Explore available sessions and join whenever you find one that suits you.'),
-            feat('users', 'Play with Your Community', 'Meet new people and connect with fellow players who share your passion.')
+            feat('pin', t('Discover Nearby Sessions', 'Temukan Sesi Terdekat'), t('Find Open Play games happening near you.', 'Cari sesi Open Play yang berlangsung di sekitarmu.')),
+            feat('userPlus', t('Join with Ease', 'Bergabung dengan Mudah'), t('Explore available sessions and join whenever you find one that suits you.', 'Ikuti sesi tanpa perlu repot mencari pemain lain untuk melengkapi permainan.')),
+            feat('users', t('Play with Your Community', 'Bermain Bersama Komunitas'), t('Meet new people and connect with fellow players who share your passion.', 'Kenali pemain baru dan terhubung dengan sesama penggemar olahraga.'))
           ],
-          giant: '90,000+',
-          giantLabel: 'Active players',
-          cta: 'Find sessions near you',
+          giant: t('90,000+', '90.000+'),
+          giantLabel: t('Active players', 'Pemain aktif'),
+          cta: t('Find sessions near you', 'Cari Sesi di Sekitarmu'),
           /* Faces only on this side of the toggle: 90,000+ counts people, so
              showing a few makes the figure concrete. The host figure counts
              sessions, where a row of portraits would say nothing. */
@@ -101,28 +104,28 @@
     {
       id: 'open-match',
       title: 'Open Match',
-      desc: 'Discover 4-player competitive matches with players at your level.',
+      desc: t('Bring your team and play against another squad. Face off against rivals.', 'Bawa timmu dan tanding lawan tim lain. Taklukkan lawan tandingmu.'),
       icon: { on: 'icons/activity/open-match.svg', off: 'icons/activity/open-match-off.svg' },
       tag: 'Open Match',
       hasRole: false,
       image: 'activity/open-match.webp',
-      imageAlt: 'Four players in a doubles match on a seaside padel court',
+      imageAlt: t('Four players in a doubles match on a seaside padel court', 'Empat pemain bertanding ganda di lapangan padel tepi laut'),
       href: page('open-match'),
       /* Figma: Open Match active (29795:236, mobile 29821:691). The image carries a headline
          instead of a figure, beside a pair-vs-pair of faces; there is no role
          toggle and no micro-stats. */
-      headline: 'Find Your Opponents',
-      headlineSub: 'Discover 4-player competitive matches with players at your level.',
+      headline: t('Find Your Opponents', 'Temukan Lawanmu'),
+      headlineSub: t('Discover 4-player competitive matches with players at your level.', 'Temukan pertandingan kompetitif 4 pemain bersama pemain dengan level yang serupa.'),
       versus: [['activity/avatar-1.webp?v=2', 'activity/avatar-3.webp?v=2'], ['activity/avatar-2.webp?v=2', 'activity/avatar-5.webp?v=2']],
       features: [
-        feat('target', 'Challenge Other Players', 'Set up a match and choose your preferred match format.'),
-        feat('scale', 'Find Balanced Matchups', 'Use player ratings to find opponents at a similar skill level.'),
-        feat('trophy', 'Enjoy Focused Competition', 'Play a dedicated 4-player match where every point counts.')
+        feat('target', t('Challenge Other Players', 'Tantang Pemain Lain'), t('Set up a match and choose your preferred match format.', 'Buat pertandingan dan pilih format yang kamu inginkan.')),
+        feat('scale', t('Find Balanced Matchups', 'Temukan Lawan yang Seimbang'), t('Use player ratings to find opponents at a similar skill level.', 'Manfaatkan rating pemain untuk menemukan lawan dengan tingkat kemampuan serupa.')),
+        feat('trophy', t('Enjoy Focused Competition', 'Rasakan Kompetisi yang Lebih Seru'), t('Play a dedicated 4-player match where every point counts.', 'Nikmati pertandingan khusus 4 pemain, di mana setiap poin berarti.'))
       ],
       giant: '',
       giantLabel: '',
-      /* Copy as in Figma — it repeats the Host CTA; confirm with design. */
-      cta: 'Learn How to Host',
+      /* Copy as in Figma — the EN one repeats the Host CTA; confirm with design. */
+      cta: t('Learn How to Host', 'Telusuri Open Match'),
       micros: []
     },
     {
@@ -131,22 +134,22 @@
          keep their old GameTime names. */
       id: 'scoring',
       title: 'Scoring',
-      desc: 'Every point counts. Every round matters.',
+      desc: t('Play with various formats such as Americano, Mexicano, or Custom.', 'Bermain dengan berbagai format seperti Americano, Mexicano, atau Custom.'),
       icon: { on: 'icons/activity/gametime.svg', off: 'icons/activity/gametime-off.svg' },
       tag: 'Scoring',
       hasRole: false,
       image: 'activity/scoring.webp',
-      imageAlt: 'A tennis player stretching for an overhead shot',
+      imageAlt: t('A tennis player stretching for an overhead shot', 'Pemain tenis menjangkau bola untuk pukulan overhead'),
       href: page('scoring'),
-      headline: 'Every Point Counts. Every Round Matters',
+      headline: t('Every Point Counts. Every Round Matters', 'Setiap Poin Berarti. Setiap Ronde Menentukan.'),
       features: [
-        feat('shuffle', 'Automatically Generate Matchups', 'Generate match pairings and rounds for your session without organizing them manually.'),
-        feat('layers', 'Multiple Competitive Formats', 'Play your way with Americano, Mexicano, or a custom format tailored to your session.'),
-        feat('chart', 'Live Scores & Standings', 'Record match results and track standings to keep everyone engaged throughout the session.')
+        feat('shuffle', t('Automatically Generate Matchups', 'Bentuk Matchup Secara Otomatis'), t('Generate match pairings and rounds for your session without organizing them manually.', 'Buat pasangan pertandingan dan ronde untuk sesimu tanpa perlu mengaturnya secara manual.')),
+        feat('layers', t('Multiple Competitive Formats', 'Beragam Format dan Kompetisi'), t('Play your way with Americano, Mexicano, or a custom format tailored to your session.', 'Pilih Americano, Mexicano, atau format custom sesuai kebutuhan sesi kamu.')),
+        feat('chart', t('Live Scores & Standings', 'Skor dan Klasemen Langsung'), t('Record match results and track standings to keep everyone engaged throughout the session.', 'Pantau hasil pertandingan dan klasemen selama sesi berlangsung, dengan hasil setiap pemain ditampilkan secara real-time di profil masing-masing.'))
       ],
       giant: '',
       giantLabel: '',
-      cta: 'Explore Scoring',
+      cta: t('Explore Scoring', 'Telusuri Scoring'),
       micros: []
     }
   ];
@@ -173,6 +176,18 @@
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
     '<path d="M12 2l2.9 6.26 6.85.62-5.18 4.54 1.55 6.72L12 17.1 5.88 20.66l1.55-6.72L2.25 8.88l6.85-.62L12 2z"/>' +
     '</svg>';
+
+  /* The visible names of the two roles, on the toggle and in the chip (CSS
+     uppercases them). The keys themselves stay English in both languages. */
+  var ROLE = { participant: t('participant', 'peserta'), host: 'host' };
+
+  /* index.html carries the English heading; only Indonesian rewrites it. */
+  if (LANG === 'id') {
+    root.querySelector('.actb__eyebrow').textContent = 'Aktivitas';
+    root.querySelector('.actb__title').innerHTML =
+      'Ikut aktivitas olahraga, <span class="actb__nb">tanpa ribet.</span>';
+    tabsEl.setAttribute('aria-label', 'Aktivitas');
+  }
 
   var tab = 0;
   var role = 'participant';
@@ -311,12 +326,10 @@
   }
 
   function rolesHTML(active) {
-    return '<div class="actb__roles" role="group" aria-label="Point of view">' +
-      /* These keys are also the visible labels (CSS uppercases them) and the
-         chip suffix, so renaming one renames all three. */
+    return '<div class="actb__roles" role="group" aria-label="' + t('Point of view', 'Sudut pandang') + '">' +
       ['participant', 'host'].map(function (r) {
         return '<button type="button" class="actb__role" data-role="' + r + '" ' +
-               'aria-pressed="' + (r === active ? 'true' : 'false') + '">' + r + '</button>';
+               'aria-pressed="' + (r === active ? 'true' : 'false') + '">' + ROLE[r] + '</button>';
       }).join('') +
       '</div>';
   }
@@ -342,7 +355,7 @@
        point of view is stated on the image, not only on the toggle below it.
        The others have no role, so it stays a single label. */
     var chip = esc(d.tag) + (d.hasRole
-      ? '<i class="actb__chip-sep" aria-hidden="true"></i>' + esc(asRole)
+      ? '<i class="actb__chip-sep" aria-hidden="true"></i>' + esc(ROLE[asRole])
       : '');
 
     /* No heading here on purpose: the active tab and the chip on the image

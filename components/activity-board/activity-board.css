@@ -106,7 +106,7 @@
 }
 .actb__tab {
   display: flex; flex-direction: column; justify-content: center; gap: 10px;
-  width: 100%; min-height: 172px; padding: 34px var(--actb-inset);
+  width: 100%; min-height: 172px; padding: 31px var(--actb-inset);
   background: none; border: 0; border-bottom: 1px solid var(--actb-hairline-soft);
   font-family: inherit; text-align: left; cursor: pointer;
   transition: background-color .3s;
