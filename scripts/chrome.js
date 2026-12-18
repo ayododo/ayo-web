@@ -177,7 +177,7 @@
     /* Mobile drawer (Figma 26667:12714): Open Play is a heading (not a link)
        with its two actions as bordered cards; Open Match, Scoring and
        PadelLevels are single link rows, PadelLevels as its own item. */
-    var M_ICO = { play: PADEL, match: VS, score: SCORE, learn: PL_ICO.replace('width="48" height="48"', 'width="32" height="32"') };
+    var M_ICO = { play: PADEL, match: VS, score: SCORE, learn: PL_ICO.replace('act-ico--img', 'act-ico--img m-acts__pl').replace('width="48" height="48"', 'width="32" height="32"') };
     function mCard(l){
       return '<a class="m-acts__card" href="'+l[0]+'"><span class="act-txt"><b>'+l[1]+'</b><small>'+l[2]+'</small></span>'+UP+'</a>';
     }

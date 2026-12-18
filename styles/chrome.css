@@ -440,6 +440,9 @@ img.act-ico{object-fit:contain}
   .m-acts__group{display:flex;flex-direction:column;gap:4px;padding:8px 0;color:inherit;text-decoration:none}
   .m-acts__headrow,.m-acts__row{display:flex;flex-direction:row;align-items:flex-start;gap:12px}
   .m-acts .act-ico{flex-shrink:0;width:32px;height:32px}
+  /* padelevels.svg is the bare 38px tile; scoring.svg and open-match.svg sit
+     their 38px tile in a 48px box. Pad it by the same 5/48 so all match. */
+  .m-acts .m-acts__pl{box-sizing:border-box;padding:3.33px}
   .m-acts .act-txt b{color:var(--text-default)}
   .m-acts__row:hover .act-txt b{color:var(--brand)}
   .m-acts__cards{display:flex;flex-direction:column;gap:12px;padding:0 0 8px 43px}
