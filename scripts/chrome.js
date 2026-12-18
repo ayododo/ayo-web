@@ -121,9 +121,7 @@
       play:  { icon: PADEL, title: 'Open Play',  desc: tr('Play with new people, no team needed', 'Main bareng orang baru, tanpa perlu tim'),
                links: [['#', tr('Join an activity', 'Ikut aktivitas'), tr('Find an open game near you', 'Cari sesi main di sekitarmu')],
                        [OPEN_PLAY_HOST, tr('Host an activity', 'Buat aktivitas'), tr('See how hosting works', 'Pelajari cara menjadi host')]] },
-      match: { icon: VS,    title: 'Open Match', desc: tr('Bring your team and play against another squad', 'Bawa timmu dan tanding melawan tim lain'),
-               links: [['#', tr('Join an activity', 'Ikut aktivitas'), tr('Find an open match near you', 'Cari match terbuka di sekitarmu')],
-                       [OPEN_MATCH, tr('Host an activity', 'Buat aktivitas'), tr('See how hosting works', 'Pelajari cara menjadi host')]] },
+      match: { icon: VS,    title: 'Open Match', desc: tr('Bring your team and play against another squad', 'Bawa timmu dan tanding melawan tim lain') },
       score: { icon: SCORE, title: 'Scoring',    desc: tr('Play Americano, Mexicano, or Custom', 'Main format Americano, Mexicano, atau Custom'),
                links: [[SCORING, tr('Explore Scoring', 'Jelajahi Scoring'), tr('Learn how Scoring works', 'Pelajari cara kerja Scoring')],
                        ['index.html#rating', tr('Learn about PadelLevels', 'Pelajari PadelLevels'), tr('An international padel rating system', 'Sistem rating padel internasional')]] }
@@ -131,10 +129,10 @@
     function txt(t, d){ return '<span class="act-txt"><b>'+t+'</b><small>'+d+'</small></span>'; }
 
     /* Desktop panel (Figma 26813:15580; hover states 26821:6855). A MATCH
-       column of three activity rows, Open Play and Open Match each carrying
-       their two sub-actions (Join / Host) as cards, beside a grey Learn panel
-       for PadelLevels. Scoring, each card and the whole Learn panel are links;
-       the Open Play and Open Match headings are not. */
+       column of three activity rows, Open Play carrying its two sub-actions
+       (Join / Host) as cards, beside a grey Learn panel for PadelLevels.
+       Open Match, Scoring, each card and the whole Learn panel are links;
+       the Open Play heading is not. */
     var UP = '<img class="amenu__go" src="'+I+'arrow-up-right.svg" alt="" width="20" height="20">';
     var PLAY_ICO = '<img class="act-ico act-ico--img" src="'+I+'padel-48.webp" alt="" width="48" height="48">';
     var PL_ICO = '<img class="act-ico act-ico--img" src="'+I+'padelevels.svg" alt="" width="48" height="48">';
@@ -160,7 +158,7 @@
       '<div class="amenu__main">' +
         '<p class="amenu__label">Match</p>' +
         withCards(PLAY_ICO, g.play) +
-        withCards(VS, g.match) +
+        row(OPEN_MATCH, VS, g.match.title, g.match.desc) +
         row(DESK.score, SCORE, g.score.title, g.score.desc) +
       '</div>' +
       '<a class="amenu__learn" href="'+DESK.learn+'">' +
