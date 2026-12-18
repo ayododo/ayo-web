@@ -122,7 +122,8 @@
                links: [['#', tr('Join an activity', 'Ikut aktivitas'), tr('Find an open game near you', 'Cari sesi main di sekitarmu')],
                        [OPEN_PLAY_HOST, tr('Host an activity', 'Buat aktivitas'), tr('See how hosting works', 'Pelajari cara menjadi host')]] },
       match: { icon: VS,    title: 'Open Match', desc: tr('Bring your team and play against another squad', 'Bawa timmu dan tanding melawan tim lain'),
-               cta: [OPEN_MATCH, tr('Explore Open Match', 'Jelajahi Open Match')] },
+               links: [['#', tr('Join an activity', 'Ikut aktivitas'), tr('Find an open match near you', 'Cari match terbuka di sekitarmu')],
+                       [OPEN_MATCH, tr('Host an activity', 'Buat aktivitas'), tr('See how hosting works', 'Pelajari cara menjadi host')]] },
       score: { icon: SCORE, title: 'Scoring',    desc: tr('Play Americano, Mexicano, or Custom', 'Main format Americano, Mexicano, atau Custom'),
                links: [[SCORING, tr('Explore Scoring', 'Jelajahi Scoring'), tr('Learn how Scoring works', 'Pelajari cara kerja Scoring')],
                        ['index.html#rating', tr('Learn about PadelLevels', 'Pelajari PadelLevels'), tr('An international padel rating system', 'Sistem rating padel internasional')]] }
@@ -130,9 +131,10 @@
     function txt(t, d){ return '<span class="act-txt"><b>'+t+'</b><small>'+d+'</small></span>'; }
 
     /* Desktop panel (Figma 26813:15580; hover states 26821:6855). A MATCH
-       column of three activity rows, Open Play carrying its two sub-actions
-       as cards, beside a grey Learn panel for PadelLevels. Open Match, Scoring,
-       each card and the whole Learn panel are links; the Open Play heading is not. */
+       column of three activity rows, Open Play and Open Match each carrying
+       their two sub-actions (Join / Host) as cards, beside a grey Learn panel
+       for PadelLevels. Scoring, each card and the whole Learn panel are links;
+       the Open Play and Open Match headings are not. */
     var UP = '<img class="amenu__go" src="'+I+'arrow-up-right.svg" alt="" width="20" height="20">';
     var PLAY_ICO = '<img class="act-ico act-ico--img" src="'+I+'padel-48.webp" alt="" width="48" height="48">';
     var PL_ICO = '<img class="act-ico act-ico--img" src="'+I+'padelevels.svg" alt="" width="48" height="48">';
@@ -143,21 +145,22 @@
       return '<a class="amenu__card" href="'+l[0]+'"><span class="act-txt"><b>'+l[1]+'</b><small>'+l[2]+'</small></span>'+UP+'</a>';
     }
     var DESK = {
-      /* Open Play's heading is not a link; its two cards are the entry points. */
-      play:  [null, GROUPS.play.links],
-      match: OPEN_MATCH,
       score: SCORING,
       learn: 'index.html#rating'
     };
     var g = GROUPS;
+    /* A heading (not a link) with its Join / Host cards as the entry points. */
+    function withCards(icon, o){
+      return '<div class="amenu__play">' +
+          '<div class="amenu__head">'+icon+txt(o.title, o.desc)+'</div>' +
+          '<div class="amenu__cards">' + o.links.map(card).join('') + '</div>' +
+        '</div>';
+    }
     menu.innerHTML =
       '<div class="amenu__main">' +
         '<p class="amenu__label">Match</p>' +
-        '<div class="amenu__play">' +
-          '<div class="amenu__head">'+PLAY_ICO+txt(g.play.title, g.play.desc)+'</div>' +
-          '<div class="amenu__cards">' + DESK.play[1].map(card).join('') + '</div>' +
-        '</div>' +
-        row(DESK.match, VS, g.match.title, g.match.desc) +
+        withCards(PLAY_ICO, g.play) +
+        withCards(VS, g.match) +
         row(DESK.score, SCORE, g.score.title, g.score.desc) +
       '</div>' +
       '<a class="amenu__learn" href="'+DESK.learn+'">' +
@@ -171,18 +174,24 @@
     menu.classList.add('submenu--cascade');
     menu.parentElement.classList.add('has-mega');
 
-    /* Mobile drawer copy: same groups, icon + title, links on an indent. */
-    function mGroup(key){
-      var o = g[key];
-      return '<div class="m-acts__group">' +
-        '<div class="m-acts__headrow">'+o.icon+txt(o.title, o.desc)+'</div>' +
-        (o.links ? '<div class="m-acts__indent">' + o.links.map(function(l){
-          return '<a class="m-acts__sub" href="'+l[0]+'"><b>'+l[1]+'</b><small>'+l[2]+'</small></a>';
-        }).join('') + '</div>' : '') +
-        (o.cta ? '<a class="m-acts__cta" href="'+o.cta[0]+'">'+o.cta[1]+ARROW+'</a>' : '') +
-      '</div>';
+    /* Mobile drawer (Figma 26667:12714): Open Play is a heading (not a link)
+       with its two actions as bordered cards; Open Match, Scoring and
+       PadelLevels are single link rows, PadelLevels as its own item. */
+    var M_ICO = { play: PADEL, match: VS, score: SCORE, learn: PL_ICO.replace('width="48" height="48"', 'width="32" height="32"') };
+    function mCard(l){
+      return '<a class="m-acts__card" href="'+l[0]+'"><span class="act-txt"><b>'+l[1]+'</b><small>'+l[2]+'</small></span>'+UP+'</a>';
     }
-    mActs = mGroup('play') + '<span class="m-acts__sep"></span>' + mGroup('match') + '<span class="m-acts__sep"></span>' + mGroup('score');
+    function mRow(href, icon, t, d){
+      return '<a class="m-acts__group m-acts__row" href="'+href+'">'+icon+txt(t, d)+'</a>';
+    }
+    mActs =
+      '<div class="m-acts__group">' +
+        '<div class="m-acts__headrow">'+M_ICO.play+txt(g.play.title, g.play.desc)+'</div>' +
+        '<div class="m-acts__cards">' + g.play.links.map(mCard).join('') + '</div>' +
+      '</div>' +
+      mRow(OPEN_MATCH, M_ICO.match, g.match.title, g.match.desc) +
+      mRow(SCORING, M_ICO.score, g.score.title, g.score.desc) +
+      mRow(DESK.learn, M_ICO.learn, 'PadelLevels', tr('An international padel rating system', 'Sistem rating padel internasional'));
 
   })();
 
