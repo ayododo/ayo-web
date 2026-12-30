@@ -235,7 +235,7 @@
   }
 
   /* ---------- Hero (Figma "Hero illustration · Standings" 28337:306) ----------
-     The activity's GameTime tab with its own players (photos from the hero
+     The activity's Scoring tab with its own players (photos from the hero
      design, assets/scoring/hero-faces/p0–p7). Standings first; the motion
      switches to Matches and back. The floating cards around the phone live
      in scoring-id.html; the hero flow below drives them too. */
@@ -256,9 +256,9 @@
       '<div class="mu-title" style="font-size:14px">Fun Padel AYO Chapter Jakarta Area</div>'+
       '<div class="mu-s">Competitive · Padel · Jakarta</div>'+
       '<div class="mu-avs">'+people+'<span class="mu-s" style="font-weight:600">8/8 ›</span></div>'+
-      '<div class="mu-tabs" style="margin:0 -12px"><span>Details</span><span>Discussion</span><span class="is-on">GameTime<span class="mu-new-badge">NEW</span></span></div>'+
+      '<div class="mu-tabs" style="margin:0 -12px"><span>Details</span><span>Discussion</span><span class="is-on">Scoring<span class="mu-new-badge">NEW</span></span></div>'+
       '<div class="mu-row mu-row--between"><span class="mu-t"><b>Americano</b> · Rotating Partner</span><span class="mu-ico">'+I.gear+'</span></div>'+
-      '<div class="mu-row" data-el="h-tabs-row"><div class="mu-seg mu-seg--sm" data-el="h-seg" data-on="1" style="width:132px"><span class="mu-seg__knob"></span><span class="mu-seg__i" data-el="h-matches-tab">Matches</span><span class="mu-seg__i is-on" data-el="h-standings-tab">Standings</span></div><span class="mu-head__sp"></span><span class="mu-swap">↔</span></div>'+
+      '<div class="mu-row" data-el="h-tabs-row"><div class="mu-seg mu-seg--sm" data-el="h-seg" data-on="1" style="width:'+(IDT?172:132)+'px"><span class="mu-seg__knob"></span><span class="mu-seg__i" data-el="h-matches-tab">Matches</span><span class="mu-seg__i is-on" data-el="h-standings-tab">Standings</span></div><span class="mu-head__sp"></span><span class="mu-swap">↔</span></div>'+
       '<div data-el="h-standings"><div class="mu-table"><div class="mu-tr mu-tr--head"><span>PLAYERS</span><span class="c-g">G</span><span class="c-wtl">W-T-L</span><span class="c-d">Diff</span><span class="c-p">P</span></div>'+rows+'</div></div>'+
       '<div class="mu-col" style="gap:9px;display:none" data-el="h-matches">'+
         hround(1, [0,1], [2,3], SC(16), SC(8))+hround(2, [4,6], [5,7], SC(13), SC(11))+hround(3, [0,5], [2,7], '', PLUS())+

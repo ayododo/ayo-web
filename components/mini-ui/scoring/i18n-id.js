@@ -30,10 +30,10 @@ window.AyoScoringID = {
     'Set Participants':'Atur Peserta', 'Participants ·':'Peserta ·',
     'A minimum of 4 players is required to create a match.':'Minimal 4 pemain untuk membuat pertandingan.',
     'Add':'Tambah', 'Add (':'Tambah (', 'Add Participants':'Tambah Peserta', 'Participant name':'Nama peserta', 'RECENT PLAYERS':'PEMAIN TERAKHIR',
-    // Activity · GameTime tab
+    // Activity · Scoring tab
     'Padel · 8 players · 10 Aug 2026':'Padel · 8 pemain · 10 Agu 2026',
     'Matches':'Pertandingan', 'Standings':'Klasemen', 'Re-Shuffle':'Acak Ulang',
-    'Bench':'Cadangan', 'Edit':'Ubah', '+ Score':'+ Skor', 'End Session':'Akhiri Sesi', '+ More Rounds':'+ Tambah Ronde',
+    'Bench':'Cadangan', 'Edit':'Ubah', '+ Score':'+ Skor', 'End Session':'Akhiri', '+ More Rounds':'+ Ronde',
     'WINNER · AMERICANO':'PEMENANG · AMERICANO', 'PLAYERS':'PEMAIN', 'G':'Mn', 'W-T-L':'M-S-K', 'Diff':'Sel',
     'Competitive · Padel · Jakarta':'Kompetitif · Padel · Jakarta', 'Details':'Detail', 'Discussion':'Diskusi',
     // Input score
